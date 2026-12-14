@@ -20,6 +20,5 @@
     "workflows",
     "webhooks"
   ],
-  "license": "MIT",
-  "privacyPolicyUrl": "https://wrnexus.com/legal/privacy"
+  "license": "MIT"
 }
