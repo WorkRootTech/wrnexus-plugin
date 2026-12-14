@@ -1,5 +1,545 @@
 [
   {
+    "name": "list_open_tasks",
+    "description": "List up to 100 open organization tasks ordered by due date.",
+    "input": "context_id",
+    "title": "List open tasks",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "tasks.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_task_summary",
+    "description": "Count open, completed and overdue tasks. Uses UTC dates.",
+    "input": "context_id",
+    "title": "Get task summary",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "tasks.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_recent_notes",
+    "description": "List the 100 latest organization note titles, IDs and edit times without bodies or attachments.",
+    "input": "context_id",
+    "title": "List recent notes",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "notes.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_calendar_events",
+    "description": "List up to 100 ongoing and upcoming stored organization calendar events for the next 30 days. Does not expand recurrences.",
+    "input": "context_id",
+    "title": "List calendar events",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "calendar.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_forms",
+    "description": "List up to 100 organization form titles and publication states without submission data.",
+    "input": "context_id",
+    "title": "List forms",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "forms.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_form_activity",
+    "description": "Summarize opens and clicks for active forms in the last 30 UTC dates.",
+    "input": "context_id",
+    "title": "Get form activity",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "forms.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_link_activity",
+    "description": "Summarize daily organization Link opens and clicks in the last 30 UTC dates.",
+    "input": "context_id",
+    "title": "Get link activity",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "link.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_contact_summary",
+    "description": "Count active local contacts by kind and channel availability. Excludes linked Google directories.",
+    "input": "context_id",
+    "title": "Get contact summary",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "contacts.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_recent_contacts",
+    "description": "List the 100 most recently edited local contacts with IDs and revisions for bulk editing.",
+    "input": "context_id",
+    "title": "List recent contacts",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "contacts.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_email_templates",
+    "description": "List the 100 most recently edited active email template names, versions and IDs.",
+    "input": "context_id",
+    "title": "List email templates",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "email.templates.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_email_audiences",
+    "description": "List up to 100 active email recipient lists with their IDs and revisions.",
+    "input": "context_id",
+    "title": "List email audiences",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "email.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_email_delivery_summary",
+    "description": "Count email delivery outcomes for messages created in the last 30 days, separated by live and preview mode.",
+    "input": "context_id",
+    "title": "Get email delivery summary",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "email.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_sms_usage",
+    "description": "Summarize SMS message and segment counts by status and mode for the last 30 days.",
+    "input": "context_id",
+    "title": "Get SMS usage",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "sms.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_whatsapp_delivery_summary",
+    "description": "Summarize WhatsApp send and provider outcomes for the last 30 days.",
+    "input": "context_id",
+    "title": "Get WhatsApp delivery summary",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "whatsapp.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_bot_summary",
+    "description": "Count bots by state, including the number with unpublished changes.",
+    "input": "context_id",
+    "title": "Get bot summary",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "bots.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_scheduled_workflows",
+    "description": "Show the next 100 enabled scheduled workflows with their time zones and next run times.",
+    "input": "context_id",
+    "title": "List scheduled workflows",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "workflow.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_workflow_run_summary",
+    "description": "Count workflow runs by outcome and preview mode for the last 30 days.",
+    "input": "context_id",
+    "title": "Get workflow run summary",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "workflow.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_webhook_delivery_summary",
+    "description": "Count webhook deliveries and attempts by outcome for the last 30 days. Excludes payloads and endpoints.",
+    "input": "context_id",
+    "title": "Get webhook delivery summary",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "permissions": [
+      "webhooks.read"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
     "name": "list_email_campaigns",
     "description": "List the 30 newest organization Email campaigns with mode, schedule and message counts. Submitted means awaiting delivery status. Preview is not delivery.",
     "input": "context_id",
@@ -1533,84 +2073,6 @@
     }
   },
   {
-    "name": "delete_webhook",
-    "description": "Request approval to delete a webhook.",
-    "input": "context_id, request_id, project, id",
-    "title": "Request approval to delete webhook",
-    "annotations": {
-      "destructiveHint": true,
-      "idempotentHint": true,
-      "openWorldHint": false,
-      "readOnlyHint": false
-    },
-    "permissions": [
-      "webhooks.request"
-    ],
-    "approval": true,
-    "inputSchema": {
-      "additionalProperties": false,
-      "properties": {
-        "context_id": {
-          "type": "string"
-        },
-        "daily_at": {
-          "type": "string"
-        },
-        "description": {
-          "type": "string"
-        },
-        "events": {
-          "items": {
-            "type": "string"
-          },
-          "type": [
-            "null",
-            "array"
-          ]
-        },
-        "graph": {
-          "type": "string"
-        },
-        "greeting": {
-          "type": "string"
-        },
-        "id": {
-          "type": "string"
-        },
-        "input": {
-          "type": "string"
-        },
-        "instructions": {
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        },
-        "project": {
-          "type": "string"
-        },
-        "request_id": {
-          "type": "string"
-        },
-        "timezone": {
-          "type": "string"
-        },
-        "url": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "context_id",
-        "request_id"
-      ],
-      "type": "object"
-    },
-    "outputSchema": {
-      "additionalProperties": true,
-      "type": "object"
-    }
-  },
-  {
     "name": "send_webmail",
     "description": "Request approval to send from a mailbox. For replies include reply_folder and reply_message. Optional attachments accept filename and base64 data. Maximum five files totaling 512 KiB.",
     "input": "context_id, request_id, mailbox_id, recipients, subject, body",
@@ -2082,6 +2544,9 @@
         "after": {
           "type": "string"
         },
+        "batch_id": {
+          "type": "string"
+        },
         "contact_id": {
           "type": "string"
         },
@@ -2155,6 +2620,9 @@
           ]
         },
         "whatsapp_column": {
+          "type": "string"
+        },
+        "xlsx_base64": {
           "type": "string"
         }
       },
@@ -2279,6 +2747,9 @@
         "after": {
           "type": "string"
         },
+        "batch_id": {
+          "type": "string"
+        },
         "contact_id": {
           "type": "string"
         },
@@ -2352,6 +2823,9 @@
           ]
         },
         "whatsapp_column": {
+          "type": "string"
+        },
+        "xlsx_base64": {
           "type": "string"
         }
       },
@@ -2386,6 +2860,9 @@
         "after": {
           "type": "string"
         },
+        "batch_id": {
+          "type": "string"
+        },
         "contact_id": {
           "type": "string"
         },
@@ -2460,6 +2937,237 @@
         },
         "whatsapp_column": {
           "type": "string"
+        },
+        "xlsx_base64": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "preview_contact_updates",
+    "description": "Preview up to 1000 edits using csv or xlsx_base64 with contact_id and revision headers plus any of name, kind, email, mobile, whatsapp. Blank cells keep current values. Review before applying.",
+    "input": "context_id, csv",
+    "title": "Preview contact updates",
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "contacts.read",
+      "contacts.write"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "type": "string"
+        },
+        "batch_id": {
+          "type": "string"
+        },
+        "contact_id": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "csv": {
+          "type": "string"
+        },
+        "email": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "email_column": {
+          "type": "string"
+        },
+        "file_id": {
+          "type": "string"
+        },
+        "folder": {
+          "type": "string"
+        },
+        "import_id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "kind_column": {
+          "type": "string"
+        },
+        "mailbox_id": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "mobile": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "mobile_column": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "name_column": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "whatsapp": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "whatsapp_column": {
+          "type": "string"
+        },
+        "xlsx_base64": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "context_id"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "additionalProperties": true,
+      "type": "object"
+    }
+  },
+  {
+    "name": "apply_contact_updates",
+    "description": "Apply one reviewed contact update batch after user confirmation. A stale revision stops the entire batch.",
+    "input": "context_id, batch_id",
+    "title": "Apply contact updates",
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "permissions": [
+      "contacts.read",
+      "contacts.write"
+    ],
+    "approval": false,
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "type": "string"
+        },
+        "batch_id": {
+          "type": "string"
+        },
+        "contact_id": {
+          "type": "string"
+        },
+        "context_id": {
+          "type": "string"
+        },
+        "csv": {
+          "type": "string"
+        },
+        "email": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "email_column": {
+          "type": "string"
+        },
+        "file_id": {
+          "type": "string"
+        },
+        "folder": {
+          "type": "string"
+        },
+        "import_id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "kind_column": {
+          "type": "string"
+        },
+        "mailbox_id": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "mobile": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "mobile_column": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "name_column": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "whatsapp": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "whatsapp_column": {
+          "type": "string"
+        },
+        "xlsx_base64": {
+          "type": "string"
         }
       },
       "required": [
@@ -2474,8 +3182,8 @@
   },
   {
     "name": "preview_contact_import",
-    "description": "Stage UTF-8 CSV for review. Supply name_column and optional email_column, mobile_column, whatsapp_column and kind_column header names.",
-    "input": "context_id, csv, name_column",
+    "description": "Stage UTF-8 CSV or a single-sheet Excel .xlsx file (xlsx_base64 instead of csv) for review. Supply name_column and optional email_column, mobile_column, whatsapp_column and kind_column header names.",
+    "input": "context_id, name_column",
     "title": "Preview contact import",
     "annotations": {
       "destructiveHint": false,
@@ -2494,6 +3202,9 @@
         "after": {
           "type": "string"
         },
+        "batch_id": {
+          "type": "string"
+        },
         "contact_id": {
           "type": "string"
         },
@@ -2567,6 +3278,9 @@
           ]
         },
         "whatsapp_column": {
+          "type": "string"
+        },
+        "xlsx_base64": {
           "type": "string"
         }
       },
@@ -2602,6 +3316,9 @@
         "after": {
           "type": "string"
         },
+        "batch_id": {
+          "type": "string"
+        },
         "contact_id": {
           "type": "string"
         },
@@ -2675,6 +3392,9 @@
           ]
         },
         "whatsapp_column": {
+          "type": "string"
+        },
+        "xlsx_base64": {
           "type": "string"
         }
       },
@@ -2710,6 +3430,9 @@
         "after": {
           "type": "string"
         },
+        "batch_id": {
+          "type": "string"
+        },
         "contact_id": {
           "type": "string"
         },
@@ -2783,6 +3506,9 @@
           ]
         },
         "whatsapp_column": {
+          "type": "string"
+        },
+        "xlsx_base64": {
           "type": "string"
         }
       },
@@ -2817,6 +3543,9 @@
         "after": {
           "type": "string"
         },
+        "batch_id": {
+          "type": "string"
+        },
         "contact_id": {
           "type": "string"
         },
@@ -2890,6 +3619,9 @@
           ]
         },
         "whatsapp_column": {
+          "type": "string"
+        },
+        "xlsx_base64": {
           "type": "string"
         }
       },
@@ -2924,6 +3656,9 @@
         "after": {
           "type": "string"
         },
+        "batch_id": {
+          "type": "string"
+        },
         "contact_id": {
           "type": "string"
         },
@@ -2998,6 +3733,9 @@
         },
         "whatsapp_column": {
           "type": "string"
+        },
+        "xlsx_base64": {
+          "type": "string"
         }
       },
       "required": [
@@ -3012,8 +3750,8 @@
   },
   {
     "name": "create_contact",
-    "description": "Create an organization contact with the supplied contact details.",
-    "input": "context_id, kind, name",
+    "description": "Create one contact directly with name and optional mobile, email, whatsapp or kind. Default kind is person. Use international phone numbers including + and country code.",
+    "input": "context_id, name",
     "title": "Create contact",
     "annotations": {
       "destructiveHint": false,
@@ -3032,6 +3770,9 @@
         "after": {
           "type": "string"
         },
+        "batch_id": {
+          "type": "string"
+        },
         "contact_id": {
           "type": "string"
         },
@@ -3106,6 +3847,9 @@
         },
         "whatsapp_column": {
           "type": "string"
+        },
+        "xlsx_base64": {
+          "type": "string"
         }
       },
       "required": [
@@ -3120,7 +3864,7 @@
   },
   {
     "name": "update_contact",
-    "description": "Update only supplied contact fields using the current revision. Omitted fields stay unchanged. Use an empty string only to clear an optional field.",
+    "description": "Update only supplied contact fields using the current revision. Omitted fields stay unchanged. Clearing fields is website-only.",
     "input": "context_id, contact_id, revision",
     "title": "Update contact",
     "annotations": {
@@ -3140,6 +3884,9 @@
         "after": {
           "type": "string"
         },
+        "batch_id": {
+          "type": "string"
+        },
         "contact_id": {
           "type": "string"
         },
@@ -3213,6 +3960,9 @@
           ]
         },
         "whatsapp_column": {
+          "type": "string"
+        },
+        "xlsx_base64": {
           "type": "string"
         }
       },

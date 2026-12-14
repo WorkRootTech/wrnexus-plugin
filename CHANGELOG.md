@@ -1,3 +1,7 @@
+# 0.4.0 · Contacts and reporting
+
+Create people directly, import CSV or Excel rows and preview revision-checked bulk updates. New reporting tools cover Tasks, Notes, Calendar, Forms, Link, Contacts, messaging, bots, workflows and webhook deliveries. Webhook deletion and field clearing require the WRNexus website.
+
 # 0.3.0 · Chat approvals
 
 Adds send previews and optional chat approval per connection and workspace. Supported trusted hosts can display an interactive review. The WRNexus review page remains available.
