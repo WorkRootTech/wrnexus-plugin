@@ -1,6 +1,24 @@
 {
   "name": "wrnexus",
-  "author": {"name":"WRNexus"},
-  "version": "0.1.0",
-  "description": "Connect WRNexus workspaces, read reports and mail, manage contacts and request approval for messages and changes."
+  "version": "0.3.0",
+  "description": "Connect WRNexus workspaces, read reports and mail, manage contacts and request approval for messages and changes.",
+  "author": {
+    "name": "WRNexus",
+    "email": "contact@wrnexus.com",
+    "url": "https://wrnexus.com"
+  },
+  "homepage": "https://docs.wrnexus.com/mcp",
+  "repository": "https://github.com/WorkRootTech/wrnexus-plugin",
+  "keywords": [
+    "contacts",
+    "webmail",
+    "SMS",
+    "email",
+    "WhatsApp",
+    "bots",
+    "campaigns",
+    "workflows",
+    "webhooks"
+  ],
+  "license": "MIT"
 }

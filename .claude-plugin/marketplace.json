@@ -8,7 +8,7 @@
     {
       "name": "wrnexus",
       "source": "./",
-      "description": "Select WRNexus workspaces and inspect authorized balances, SMS campaigns and WhatsApp senders."
+      "description": "Connect WRNexus workspaces, read reports and mail, manage contacts and request approval for messages and changes."
     }
   ]
 }

@@ -1,3 +1,11 @@
+# 0.3.0 · Chat approvals
+
+Adds send previews and optional chat approval per connection and workspace. Supported trusted hosts can display an interactive review. The WRNexus review page remains available.
+
+# 0.2.0 · Marketplace review
+
+Adds exact SMS, Email and WhatsApp campaign counts to approval status when corresponding read access is available. Adds readable tool titles and action annotations, a portable Agent Plugins manifest, the WRNexus logo, Gemini CLI configuration and MCP Registry metadata. The MCP endpoint remains gated during review.
+
 # 0.1.0 · Review
 
 Workspace contexts, organization reporting, contact management, mailbox reads, approval-based messaging and administrative changes.

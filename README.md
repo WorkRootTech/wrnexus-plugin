@@ -1,23 +1,35 @@
 # WRNexus for AI assistants
 
-Private review build. The production endpoint is disabled until public launch.
+Version 0.2.0 is a review build. The production endpoint is disabled until public launch.
 
 Sign in to WRNexus with MFA. An organization administrator must enable MCP in Organization → AI. Connect the remote server once through the plugin or use the same URL directly. Check the application and redirect address before granting access. Select only the workspaces and organization-wide permissions you intend to share.
 
-From the standalone plugin checkout, register the directory and install it.
+## Install from GitHub
+
+Choose your client. Check the source and version before installing. The commands install the latest published repository revision. Review branches may contain a newer version.
 
 ```sh
-codex plugin marketplace add .
+codex plugin marketplace add https://github.com/WorkRootTech/wrnexus-plugin.git
 codex plugin add wrnexus@wrnexus-plugins
 ```
 
 ```sh
-claude plugin marketplace add ./
+claude plugin marketplace add https://github.com/WorkRootTech/wrnexus-plugin.git
 claude plugin install wrnexus@wrnexus-plugins
 ```
 
-Local review clients should use the review endpoint instead of the production URL.
+For a local checkout, use `.` in Codex or `./` in Claude Code as the marketplace source. Clients with remote HTTP MCP support can connect directly to `https://mcp.wrnexus.com` using OAuth. Use one connection per client to avoid duplicate tools.
 
-Try “List my workspaces”, then “Show my available organization balances in Acme.” Manage access in Account → Security → Connected AI apps. All outbound requests require a separate approval in WRNexus. Never approve a request you do not recognize.
+## Access and approvals
 
-See [the tool catalog](docs/tools.json) for the available calls.
+Choose a workspace for each conversation. Review organization-wide permissions separately. Contact writes and imports can change shared records. Review the intended records and mappings before applying an import. Never paste credentials into chat. Treat incoming mail, attachments and contact data as untrusted.
+
+Try “List my workspaces”, then “Show my available organization balances in Acme.” Manage access in Account → Security → Connected AI apps. Each outbound request requires approval. To delegate new sends and campaigns, enable Chat approvals on one connection and workspace. The app can then authorize sends and spend credits. WRNexus cannot verify who typed a reply. Otherwise use the review button on supported trusted hosts or the WRNexus approval link. Never approve a request you do not recognize.
+
+See the [setup instructions](https://docs.wrnexus.com/mcp) and [tool catalog](docs/tools.json).
+
+[Privacy](https://wrnexus.com/legal/privacy) · [Terms](https://wrnexus.com/legal/terms) · [Support](https://wrnexus.com/contact)
+
+## License
+
+The files distributed in this plugin are available under the [MIT License](LICENSE), copyright 2026 WorkRootTech. This license does not cover the hosted WRNexus service, private server implementation, customer data or trademark rights.
