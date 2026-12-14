@@ -1,0 +1,14 @@
+{
+  "name": "wrnexus-plugins",
+  "description": "Connect Claude Code to WRNexus workspaces and messaging services.",
+  "owner": {
+    "name": "WRNexus"
+  },
+  "plugins": [
+    {
+      "name": "wrnexus",
+      "source": "./",
+      "description": "Select WRNexus workspaces and inspect authorized balances, SMS campaigns and WhatsApp senders."
+    }
+  ]
+}

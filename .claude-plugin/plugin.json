@@ -1,0 +1,6 @@
+{
+  "name": "wrnexus",
+  "author": {"name":"WRNexus"},
+  "version": "0.1.0",
+  "description": "Connect WRNexus workspaces, read reports and mail, manage contacts and request approval for messages and changes."
+}
