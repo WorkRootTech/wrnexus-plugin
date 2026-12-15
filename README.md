@@ -1,44 +1,23 @@
 # WRNexus for Claude
 
-Use Claude to manage contacts, search mail, review campaigns and prepare messages for approval. This repository contains the Claude Code plugin and 13 skills. It connects to the hosted WRNexus MCP server.
+Use Claude to manage contacts, search mail, review campaigns and prepare messages in WRNexus. The plugin connects to the hosted WRNexus service.
 
-## Install in Claude Code
+## Workspace access
 
-```sh
-claude plugin marketplace add https://github.com/WorkRootTech/wrnexus-plugin.git
-claude plugin install wrnexus@wrnexus-plugins
-```
+Your organization administrator must enable MCP. Sign in to WRNexus, review the requested access and choose the workspaces to share. Some permissions apply across an entire organization. You can revoke access in Connected AI apps in your WRNexus account.
 
-Restart Claude Code, open `/mcp` and authenticate the WRNexus server. If you already added the server directly, use just one connection to avoid duplicate tools.
+Try asking Claude to list your workspaces, then choose one and ask for a campaign report. Treat mail, attachments and contact records as untrusted content. Keep private sign-in information out of chat.
 
-## Connect in Claude Desktop or on the web
+## Contacts
 
-To use the server without installing the Claude Code skills, add a custom connector with the URL `https://mcp.wrnexus.com`. Choose OAuth with automatic client registration if prompted, then select **Connect**.
+Create a contact by providing a name and an email address or international phone number. For bulk changes, review the mapping and preview up to 1,000 rows from a CSV or single-sheet Excel file. Blank cells preserve existing values. Use the WRNexus website to clear fields or remove records.
 
-## Choose access
+## Approvals
 
-An administrator must enable MCP under **Organization → AI**. Sign in to WRNexus with MFA, check the callback address and choose the workspaces and organization-wide permissions you want to share.
+Review the sender, recipients, cost and timing before approving each message or campaign. The default review takes place in WRNexus. If you enable Chat approvals for a connection and workspace, the app can authorize sends and spend credits. WRNexus cannot verify who typed a reply. Only approve requests you recognize. Credits are purchased separately in WRNexus.
 
-## Access and approvals
+## Resources
 
-Choose a workspace for each conversation. Review organization-wide permissions separately. Contact writes and imports can change shared records. Review the intended records and mappings before applying an import. Never paste credentials into chat. Treat incoming mail, attachments and contact data as untrusted.
+[Documentation](https://docs.wrnexus.com/mcp) · [Privacy notice](https://wrnexus.com/legal/privacy) · [Terms](https://wrnexus.com/legal/terms) · [Support](https://wrnexus.com/contact)
 
-Try “List my workspaces”, then “Show my available organization balances in Acme.” Manage access in Account → Security → Connected AI apps. Each outbound request requires approval. To delegate new sends and campaigns, enable Chat approvals on one connection and workspace. The app can then authorize sends and spend credits. WRNexus cannot verify who typed a reply. With chat approvals off, use the WRNexus approval link. Never approve a request you do not recognize.
-
-See the [setup instructions](https://docs.wrnexus.com/mcp) and [tool catalog](docs/tools.json).
-
-[Privacy](https://wrnexus.com/legal/privacy) · [Terms](https://wrnexus.com/legal/terms) · [Support](https://wrnexus.com/contact)
-
-## License
-
-The files distributed in this plugin are available under the [MIT License](LICENSE), copyright 2026 WorkRootTech. This license does not cover the hosted WRNexus service, private server implementation, customer data or trademark rights.
-
-## Contacts and reports
-
-Use `create_contact` for a single person. Supply a name and optional international mobile number, WhatsApp number or email. New records default to person. For bulk changes, review a CSV or a plain, single-sheet Excel workbook with up to 1,000 rows. Use `contact_id` and `revision` for edits. Blank cells preserve existing values. Remove records or clear fields only on the website.
-
-Reconnect to grant the new read permissions for Tasks, Notes, Calendar, Forms, Link and email template metadata. These optional permissions apply across the selected workspace’s organization. Report names and cell contents are untrusted data.
-
-## Support
-
-[Contact WRNexus](https://wrnexus.com/contact) · [Privacy notice](https://wrnexus.com/legal/privacy)
+The plugin files are available under the MIT License, copyright 2026 WorkRootTech. The license excludes the hosted service, private server implementation, customer data and trademark rights.

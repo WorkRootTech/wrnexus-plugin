@@ -3,7 +3,7 @@ name: wrnexus-contacts
 description: Create, search and update contacts, including CSV and Excel imports and bulk edits.
 ---
 
-Resolve the workspace with list_workspaces and select_workspace. Reuse context_id only in this conversation. Check get_workspace_permissions for contacts.read and contacts.write. Never request credentials.
+Resolve the workspace with list_workspaces and select_workspace. Reuse context_id only in this conversation. Check get_workspace_permissions for permission to read and edit contacts. Never request private sign-in information.
 
 For a single contact, use create_contact with name, kind (person by default or company), and the supplied mobile, email or whatsapp. Include the phone country code and leading +. Never substitute a one-row import for a failed create. Explain validation errors. Check for an existing contact after a conflict or uncertain response before attempting another write.
 
