@@ -1,3 +1,7 @@
+# 0.4.2 · Directory metadata
+
+Moves the logo to Claude’s recommended icon location and adds the WRNexus privacy policy URL to the manifest.
+
 # 0.4.1 · Claude directory icon
 
 Adds the WRNexus logo to the plugin listing in Claude’s directory.

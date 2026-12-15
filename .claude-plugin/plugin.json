@@ -1,7 +1,8 @@
 {
   "name": "wrnexus",
-  "version": "0.4.1",
-  "icon": "./assets/logo.png",
+  "version": "0.4.2",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://wrnexus.com/legal/privacy",
   "description": "Connect WRNexus workspaces, read reports and mail, manage contacts and request approval for messages and changes.",
   "author": {
     "name": "WRNexus",
