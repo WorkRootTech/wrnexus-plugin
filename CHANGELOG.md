@@ -1,5 +1,7 @@
 # 0.4.0 · Contacts and reporting
 
+The GitHub distribution now targets Claude only. The plugin name, skills and hosted MCP endpoint are unchanged.
+
 Create people directly, import CSV or Excel rows and preview revision-checked bulk updates. New reporting tools cover Tasks, Notes, Calendar, Forms, Link, Contacts, messaging, bots, workflows and webhook deliveries. Webhook deletion and field clearing require the WRNexus website.
 
 # 0.3.0 · Chat approvals
@@ -8,7 +10,7 @@ Adds send previews and optional chat approval per connection and workspace. Supp
 
 # 0.2.0 · Marketplace review
 
-Adds exact SMS, Email and WhatsApp campaign counts to approval status when corresponding read access is available. Adds readable tool titles and action annotations, a portable Agent Plugins manifest, the WRNexus logo, Gemini CLI configuration and MCP Registry metadata. The MCP endpoint remains gated during review.
+Adds exact SMS, Email and WhatsApp campaign counts to approval status when corresponding read access is available. Adds readable tool titles and action annotations.
 
 # 0.1.0 · Review
 
