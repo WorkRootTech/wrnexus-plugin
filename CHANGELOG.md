@@ -1,3 +1,7 @@
+# 0.4.1 · Claude directory icon
+
+Adds the WRNexus logo to the plugin listing in Claude’s directory.
+
 # 0.4.0 · Contacts and reporting
 
 The GitHub distribution now targets Claude only. The plugin name, skills and hosted MCP endpoint are unchanged.
