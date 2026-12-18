@@ -1,3 +1,7 @@
+# 0.5.2 - Email template drafts and approvals
+
+Clarify how to find and edit working copies, handle revision conflicts and request approval for organization templates. Template changes never authorize delivery.
+
 # 0.5.1 - Claude directory compatibility
 
 Remove the bundled icon and its manifest entry. Workspace permissions and MCP behavior are unchanged.
