@@ -1,3 +1,7 @@
+# 0.5.3 · Working draft publication
+
+- Publish an explicitly approved draft revision from version zero or an existing base. Exact retries return the recorded publication. Empty history returns an array.
+
 # 0.5.2 - Email template drafts and approvals
 
 Clarify how to find and edit working copies, handle revision conflicts and request approval for organization templates. Template changes never authorize delivery.
