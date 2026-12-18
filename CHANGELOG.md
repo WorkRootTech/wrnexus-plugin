@@ -1,3 +1,7 @@
+# 0.5.1 - Claude directory compatibility
+
+Remove the bundled icon and its manifest entry. Workspace permissions and MCP behavior are unchanged.
+
 # 0.5.0 · Email template management
 
 - Inspect, preview, validate, create, update and duplicate Email drafts using separate content and editing grants.
