@@ -1,3 +1,8 @@
+# 0.5.0 · Email template management
+
+- Inspect, preview, validate, create, update and duplicate Email drafts using separate content and editing grants.
+- Publishing requires its own permission and confirmation of the saved revision. Template operations never queue delivery.
+
 # 0.4.2 · Directory metadata
 
 Moves the logo to Claude’s recommended icon location and adds the WRNexus privacy policy URL to the manifest.
